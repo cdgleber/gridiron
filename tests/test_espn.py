@@ -30,3 +30,17 @@ def test_team_score_is_wins_minus_division_losses():
     assert teams["Buffalo Bills"].score() == 9  # 10 - 1
     assert teams["Miami Dolphins"].score() == 0  # 4 - 4
     assert teams["Philadelphia Eagles"].score() == 11  # 11 - 0
+
+
+def test_parses_clincher_and_defaults_to_empty_when_absent():
+    teams = parse_standings(FIXTURE.read_text())
+    assert teams["Buffalo Bills"].clincher == "z"
+    assert teams["Miami Dolphins"].clincher == "e"
+    assert teams["Dallas Cowboys"].clincher == ""
+
+
+def test_clinched_playoffs_excludes_eliminated_and_undecided_teams():
+    teams = parse_standings(FIXTURE.read_text())
+    assert teams["Buffalo Bills"].clinched_playoffs()
+    assert not teams["Miami Dolphins"].clinched_playoffs()
+    assert not teams["Dallas Cowboys"].clinched_playoffs()

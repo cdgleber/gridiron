@@ -15,7 +15,8 @@
               {"name": "wins", "value": 10.0, "displayValue": "10"},
               {"name": "losses", "value": 3.0, "displayValue": "3"},
               {"name": "divisionWins", "value": 4.0, "displayValue": "4"},
-              {"name": "divisionLosses", "value": 1.0, "displayValue": "1"}
+              {"name": "divisionLosses", "value": 1.0, "displayValue": "1"},
+              {"name": "clincher", "value": 0.0, "displayValue": "z"}
             ]
           },
           {
@@ -29,7 +30,8 @@
               {"name": "wins", "value": 4.0, "displayValue": "4"},
               {"name": "losses", "value": 9.0, "displayValue": "9"},
               {"name": "divisionWins", "value": 1.0, "displayValue": "1"},
-              {"name": "divisionLosses", "value": 4.0, "displayValue": "4"}
+              {"name": "divisionLosses", "value": 4.0, "displayValue": "4"},
+              {"name": "clincher", "value": 0.0, "displayValue": "e"}
             ]
           }
         ]

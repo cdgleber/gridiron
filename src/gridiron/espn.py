@@ -8,6 +8,7 @@ import requests
 STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings"
 USER_AGENT = "curl/8.5.0"  # ESPN 403s a bare/default User-Agent.
 REQUEST_TIMEOUT_SECONDS = 15
+ELIMINATED = "e"  # ESPN clincher code; x/y/z/* all mean the team is in.
 
 
 @dataclass
@@ -18,9 +19,13 @@ class Team:
     division_wins: int
     division_losses: int
     logo_url: str
+    clincher: str = ""  # ESPN code; empty until the team clinches or is eliminated.
 
     def score(self) -> int:
         return self.wins - self.division_losses
+
+    def clinched_playoffs(self) -> bool:
+        return self.clincher not in ("", ELIMINATED)
 
 
 def _logo_url(team_json: dict) -> str:
@@ -38,6 +43,14 @@ def _stat_value(stats: list[dict], name: str) -> int:
     raise KeyError(f"stat '{name}' not present in ESPN response")
 
 
+def _clincher(stats: list[dict]) -> str:
+    # ESPN omits the stat entirely for teams whose fate is undecided.
+    for stat in stats:
+        if stat["name"] == "clincher":
+            return stat.get("displayValue", "")
+    return ""
+
+
 def parse_standings(json_text: str) -> dict[str, Team]:
     data = json.loads(json_text)
     teams: dict[str, Team] = {}
@@ -53,6 +66,7 @@ def parse_standings(json_text: str) -> dict[str, Team]:
                 division_wins=_stat_value(stats, "divisionWins"),
                 division_losses=_stat_value(stats, "divisionLosses"),
                 logo_url=_logo_url(team_json),
+                clincher=_clincher(stats),
             )
     return teams
 

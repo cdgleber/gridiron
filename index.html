@@ -31,6 +31,14 @@
                  border: 1px solid #475569; border-radius: 999px; padding: 4px 10px;
                  font-size: 0.72rem; line-height: 1.5; margin: 2px 2px 2px 0; }
   .better-link:hover { background: #475569; border-color: #64748b; }
+  .playoff-team { display: inline-flex; align-items: center; gap: 6px; background: #0f172a;
+                  border: 1px solid #334155; border-radius: 999px; padding: 3px 10px 3px 4px;
+                  font-size: 0.8rem; margin: 2px 4px 2px 0; white-space: nowrap; }
+  .playoff-team img { width: 20px; height: 20px; }
+  .clinch { color: #4ade80; font-weight: 700; font-size: 0.7rem; }
+  .legend { color: #94a3b8; font-size: 0.8rem; margin: -6px 0 12px; }
+  .muted { color: #64748b; }
+  #playoffs td:nth-child(2) { text-align: center; }
   .active-filter { color: #0f172a; background: #f472b6; border-color: #f472b6; font-weight: 700; }
 
   @media (max-width: 600px) {
@@ -44,7 +52,7 @@
 <body>
 <div class="container">
   <h1>NFL Pool Standings</h1>
-  <div class="updated">Season 2026 &middot; Updated: 2026-12-15 23:56:26 EST</div>
+  <div class="updated">Season 2026 &middot; Updated: 2026-12-22 11:20:03 EST</div>
 
   <div class="card">
     <h2>Leaderboard</h2>
@@ -64,111 +72,226 @@
       <tbody>
         
         <tr>
-          <td>Jules</td>
-          <td>56</td>
-          <td>68</td>
-          <td>36</td>
+          <td>Freddie</td>
+          <td>62</td>
+          <td>74</td>
+          <td>38</td>
           <td>12</td>
-          <td>104</td>
+          <td>112</td>
         </tr>
         
         <tr>
-          <td>Freddie</td>
-          <td>55</td>
-          <td>67</td>
-          <td>37</td>
-          <td>12</td>
-          <td>104</td>
+          <td>Jules</td>
+          <td>61</td>
+          <td>74</td>
+          <td>38</td>
+          <td>13</td>
+          <td>112</td>
         </tr>
         
         <tr>
           <td>Cleo</td>
-          <td>54</td>
-          <td>67</td>
-          <td>37</td>
+          <td>60</td>
+          <td>73</td>
+          <td>38</td>
           <td>13</td>
-          <td>104</td>
-        </tr>
-        
-        <tr>
-          <td>Conrad J</td>
-          <td>49</td>
-          <td>62</td>
-          <td>41</td>
-          <td>13</td>
-          <td>103</td>
+          <td>111</td>
         </tr>
         
         <tr>
           <td>Alli</td>
-          <td>47</td>
-          <td>62</td>
-          <td>42</td>
+          <td>52</td>
+          <td>67</td>
+          <td>44</td>
           <td>15</td>
-          <td>104</td>
+          <td>111</td>
         </tr>
         
         <tr>
           <td>Angie</td>
+          <td>50</td>
+          <td>65</td>
           <td>46</td>
-          <td>60</td>
-          <td>44</td>
-          <td>14</td>
-          <td>104</td>
+          <td>15</td>
+          <td>111</td>
+        </tr>
+        
+        <tr>
+          <td>Conrad J</td>
+          <td>50</td>
+          <td>65</td>
+          <td>46</td>
+          <td>15</td>
+          <td>111</td>
         </tr>
         
         <tr>
           <td>Mark</td>
-          <td>43</td>
-          <td>59</td>
-          <td>45</td>
-          <td>16</td>
-          <td>104</td>
+          <td>47</td>
+          <td>64</td>
+          <td>47</td>
+          <td>17</td>
+          <td>111</td>
         </tr>
         
         <tr>
           <td>JP</td>
-          <td>41</td>
-          <td>57</td>
-          <td>47</td>
-          <td>16</td>
-          <td>104</td>
+          <td>43</td>
+          <td>60</td>
+          <td>51</td>
+          <td>17</td>
+          <td>111</td>
         </tr>
         
         <tr>
           <td>Patrick</td>
-          <td>41</td>
-          <td>55</td>
-          <td>49</td>
-          <td>14</td>
-          <td>104</td>
-        </tr>
-        
-        <tr>
-          <td>Vicki</td>
-          <td>35</td>
-          <td>52</td>
-          <td>52</td>
-          <td>17</td>
-          <td>104</td>
+          <td>42</td>
+          <td>58</td>
+          <td>53</td>
+          <td>16</td>
+          <td>111</td>
         </tr>
         
         <tr>
           <td>Meghan</td>
-          <td>34</td>
-          <td>53</td>
-          <td>51</td>
+          <td>38</td>
+          <td>57</td>
+          <td>55</td>
           <td>19</td>
-          <td>104</td>
+          <td>112</td>
+        </tr>
+        
+        <tr>
+          <td>Vicki</td>
+          <td>37</td>
+          <td>56</td>
+          <td>56</td>
+          <td>19</td>
+          <td>112</td>
         </tr>
         
         <tr>
           <td>Conrad D</td>
-          <td>29</td>
-          <td>46</td>
-          <td>58</td>
-          <td>17</td>
-          <td>104</td>
+          <td>30</td>
+          <td>49</td>
+          <td>62</td>
+          <td>19</td>
+          <td>111</td>
+        </tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Playoff Teams</h2>
+    <div class="legend">Picked teams that have clinched a playoff spot &middot; <span class="clinch">*</span> bye &middot; <span class="clinch">z</span> division &middot; <span class="clinch">y</span>/<span class="clinch">x</span> playoff berth</div>
+    <div class="table-wrap">
+    <table id="playoffs">
+      <thead>
+        <tr>
+          <th scope="col" onclick="sortTable('playoffs', 0, false)">Better</th>
+          <th scope="col" onclick="sortTable('playoffs', 1)">Clinched</th>
+          <th scope="col">Teams</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>Alli</td>
+          <td>2</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span><span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/jax.png" alt="">Jacksonville Jaguars <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Angie</td>
+          <td>2</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span><span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/jax.png" alt="">Jacksonville Jaguars <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Cleo</td>
+          <td>2</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span><span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/jax.png" alt="">Jacksonville Jaguars <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Freddie</td>
+          <td>2</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span><span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/jax.png" alt="">Jacksonville Jaguars <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Jules</td>
+          <td>2</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span><span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/jax.png" alt="">Jacksonville Jaguars <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Vicki</td>
+          <td>2</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span><span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/jax.png" alt="">Jacksonville Jaguars <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Conrad D</td>
+          <td>1</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Conrad J</td>
+          <td>1</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>JP</td>
+          <td>1</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Mark</td>
+          <td>1</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Meghan</td>
+          <td>1</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>Patrick</td>
+          <td>1</td>
+          <td>
+            <span class="playoff-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="">Buffalo Bills <span class="clinch">z</span></span>
+          </td>
         </tr>
         
       </tbody>
@@ -200,9 +323,9 @@
           <td>Arizona Cardinals</td>
           <td>0</td>
           <td>4</td>
-          <td>9</td>
+          <td>10</td>
           <td>4</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Meghan">Meghan</span>
           </td>
@@ -211,11 +334,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/atl.png" alt=""></td>
           <td>Atlanta Falcons</td>
-          <td>1</td>
-          <td>3</td>
+          <td>2</td>
+          <td>4</td>
           <td>10</td>
           <td>2</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             
           </td>
@@ -237,11 +360,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt=""></td>
           <td>Buffalo Bills</td>
-          <td>9</td>
-          <td>11</td>
+          <td>10</td>
+          <td>12</td>
           <td>2</td>
           <td>2</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Alli">Alli</span><span class="better-link" data-better="Angie">Angie</span><span class="better-link" data-better="Cleo">Cleo</span><span class="better-link" data-better="Conrad D">Conrad D</span><span class="better-link" data-better="Conrad J">Conrad J</span><span class="better-link" data-better="Freddie">Freddie</span><span class="better-link" data-better="JP">JP</span><span class="better-link" data-better="Jules">Jules</span><span class="better-link" data-better="Mark">Mark</span><span class="better-link" data-better="Meghan">Meghan</span><span class="better-link" data-better="Patrick">Patrick</span><span class="better-link" data-better="Vicki">Vicki</span>
           </td>
@@ -250,11 +373,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/car.png" alt=""></td>
           <td>Carolina Panthers</td>
-          <td>6</td>
           <td>7</td>
+          <td>8</td>
           <td>6</td>
           <td>1</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             
           </td>
@@ -265,9 +388,9 @@
           <td>Chicago Bears</td>
           <td>9</td>
           <td>11</td>
+          <td>3</td>
           <td>2</td>
-          <td>2</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Cleo">Cleo</span><span class="better-link" data-better="Jules">Jules</span><span class="better-link" data-better="Mark">Mark</span>
           </td>
@@ -278,9 +401,9 @@
           <td>Cincinnati Bengals</td>
           <td>7</td>
           <td>9</td>
-          <td>4</td>
+          <td>5</td>
           <td>2</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Conrad J">Conrad J</span><span class="better-link" data-better="JP">JP</span><span class="better-link" data-better="Meghan">Meghan</span>
           </td>
@@ -291,9 +414,9 @@
           <td>Cleveland Browns</td>
           <td>7</td>
           <td>8</td>
-          <td>5</td>
+          <td>6</td>
           <td>1</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             
           </td>
@@ -304,9 +427,9 @@
           <td>Dallas Cowboys</td>
           <td>3</td>
           <td>5</td>
-          <td>8</td>
+          <td>9</td>
           <td>2</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Freddie">Freddie</span>
           </td>
@@ -315,11 +438,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/den.png" alt=""></td>
           <td>Denver Broncos</td>
-          <td>9</td>
           <td>10</td>
+          <td>11</td>
           <td>3</td>
           <td>1</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Angie">Angie</span><span class="better-link" data-better="Cleo">Cleo</span><span class="better-link" data-better="Freddie">Freddie</span><span class="better-link" data-better="Jules">Jules</span><span class="better-link" data-better="Mark">Mark</span><span class="better-link" data-better="Meghan">Meghan</span>
           </td>
@@ -328,11 +451,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/det.png" alt=""></td>
           <td>Detroit Lions</td>
-          <td>9</td>
           <td>10</td>
+          <td>11</td>
           <td>3</td>
           <td>1</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Alli">Alli</span><span class="better-link" data-better="Angie">Angie</span><span class="better-link" data-better="Conrad J">Conrad J</span><span class="better-link" data-better="Freddie">Freddie</span><span class="better-link" data-better="Meghan">Meghan</span><span class="better-link" data-better="Patrick">Patrick</span><span class="better-link" data-better="Vicki">Vicki</span>
           </td>
@@ -341,11 +464,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/gb.png" alt=""></td>
           <td>Green Bay Packers</td>
-          <td>4</td>
-          <td>7</td>
+          <td>5</td>
+          <td>8</td>
           <td>6</td>
           <td>3</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Conrad D">Conrad D</span>
           </td>
@@ -354,11 +477,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/hou.png" alt=""></td>
           <td>Houston Texans</td>
-          <td>4</td>
+          <td>3</td>
           <td>5</td>
-          <td>8</td>
-          <td>1</td>
-          <td>13</td>
+          <td>9</td>
+          <td>2</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Conrad D">Conrad D</span><span class="better-link" data-better="Conrad J">Conrad J</span><span class="better-link" data-better="JP">JP</span><span class="better-link" data-better="Jules">Jules</span><span class="better-link" data-better="Mark">Mark</span><span class="better-link" data-better="Patrick">Patrick</span>
           </td>
@@ -367,11 +490,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/ind.png" alt=""></td>
           <td>Indianapolis Colts</td>
-          <td>1</td>
+          <td>0</td>
           <td>4</td>
-          <td>9</td>
-          <td>3</td>
-          <td>13</td>
+          <td>10</td>
+          <td>4</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Vicki">Vicki</span>
           </td>
@@ -380,11 +503,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/jax.png" alt=""></td>
           <td>Jacksonville Jaguars</td>
-          <td>8</td>
           <td>9</td>
+          <td>10</td>
           <td>4</td>
           <td>1</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Alli">Alli</span><span class="better-link" data-better="Angie">Angie</span><span class="better-link" data-better="Cleo">Cleo</span><span class="better-link" data-better="Freddie">Freddie</span><span class="better-link" data-better="Jules">Jules</span><span class="better-link" data-better="Vicki">Vicki</span>
           </td>
@@ -395,9 +518,9 @@
           <td>Kansas City Chiefs</td>
           <td>8</td>
           <td>9</td>
-          <td>4</td>
+          <td>5</td>
           <td>1</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Alli">Alli</span><span class="better-link" data-better="Conrad J">Conrad J</span><span class="better-link" data-better="JP">JP</span><span class="better-link" data-better="Patrick">Patrick</span>
           </td>
@@ -406,11 +529,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/lv.png" alt=""></td>
           <td>Las Vegas Raiders</td>
-          <td>2</td>
+          <td>1</td>
           <td>5</td>
-          <td>8</td>
-          <td>3</td>
-          <td>13</td>
+          <td>9</td>
+          <td>4</td>
+          <td>14</td>
           <td>
             
           </td>
@@ -421,9 +544,9 @@
           <td>Los Angeles Chargers</td>
           <td>-1</td>
           <td>2</td>
-          <td>11</td>
+          <td>12</td>
           <td>3</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Conrad D">Conrad D</span><span class="better-link" data-better="Meghan">Meghan</span><span class="better-link" data-better="Vicki">Vicki</span>
           </td>
@@ -432,11 +555,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/lar.png" alt=""></td>
           <td>Los Angeles Rams</td>
-          <td>4</td>
-          <td>7</td>
+          <td>5</td>
+          <td>8</td>
           <td>6</td>
           <td>3</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Alli">Alli</span><span class="better-link" data-better="Angie">Angie</span><span class="better-link" data-better="Cleo">Cleo</span><span class="better-link" data-better="Conrad J">Conrad J</span><span class="better-link" data-better="Freddie">Freddie</span><span class="better-link" data-better="JP">JP</span><span class="better-link" data-better="Jules">Jules</span><span class="better-link" data-better="Mark">Mark</span><span class="better-link" data-better="Patrick">Patrick</span><span class="better-link" data-better="Vicki">Vicki</span>
           </td>
@@ -447,9 +570,9 @@
           <td>Miami Dolphins</td>
           <td>-2</td>
           <td>1</td>
-          <td>12</td>
-          <td>3</td>
           <td>13</td>
+          <td>3</td>
+          <td>14</td>
           <td>
             
           </td>
@@ -458,11 +581,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/min.png" alt=""></td>
           <td>Minnesota Vikings</td>
-          <td>9</td>
+          <td>8</td>
           <td>10</td>
-          <td>3</td>
-          <td>1</td>
-          <td>13</td>
+          <td>4</td>
+          <td>2</td>
+          <td>14</td>
           <td>
             
           </td>
@@ -471,11 +594,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/ne.png" alt=""></td>
           <td>New England Patriots</td>
-          <td>7</td>
-          <td>7</td>
+          <td>8</td>
+          <td>8</td>
           <td>6</td>
           <td>0</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Cleo">Cleo</span><span class="better-link" data-better="Freddie">Freddie</span><span class="better-link" data-better="Jules">Jules</span>
           </td>
@@ -484,11 +607,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/no.png" alt=""></td>
           <td>New Orleans Saints</td>
-          <td>0</td>
-          <td>3</td>
+          <td>1</td>
+          <td>4</td>
           <td>10</td>
           <td>3</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Mark">Mark</span><span class="better-link" data-better="Meghan">Meghan</span>
           </td>
@@ -497,11 +620,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png" alt=""></td>
           <td>New York Giants</td>
-          <td>6</td>
           <td>7</td>
+          <td>8</td>
           <td>5</td>
           <td>1</td>
-          <td>12</td>
+          <td>13</td>
           <td>
             
           </td>
@@ -510,11 +633,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png" alt=""></td>
           <td>New York Jets</td>
-          <td>1</td>
-          <td>4</td>
+          <td>2</td>
+          <td>5</td>
           <td>9</td>
           <td>3</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             
           </td>
@@ -525,9 +648,9 @@
           <td>Philadelphia Eagles</td>
           <td>1</td>
           <td>4</td>
-          <td>9</td>
+          <td>10</td>
           <td>3</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Alli">Alli</span><span class="better-link" data-better="Angie">Angie</span><span class="better-link" data-better="Conrad D">Conrad D</span><span class="better-link" data-better="JP">JP</span><span class="better-link" data-better="Meghan">Meghan</span><span class="better-link" data-better="Patrick">Patrick</span><span class="better-link" data-better="Vicki">Vicki</span>
           </td>
@@ -549,11 +672,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/sf.png" alt=""></td>
           <td>San Francisco 49ers</td>
-          <td>12</td>
-          <td>12</td>
+          <td>13</td>
+          <td>13</td>
           <td>1</td>
           <td>0</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             
           </td>
@@ -562,11 +685,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/sea.png" alt=""></td>
           <td>Seattle Seahawks</td>
-          <td>6</td>
-          <td>8</td>
+          <td>7</td>
+          <td>9</td>
           <td>5</td>
           <td>2</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Alli">Alli</span><span class="better-link" data-better="Cleo">Cleo</span><span class="better-link" data-better="Conrad D">Conrad D</span><span class="better-link" data-better="Freddie">Freddie</span><span class="better-link" data-better="JP">JP</span><span class="better-link" data-better="Jules">Jules</span><span class="better-link" data-better="Mark">Mark</span>
           </td>
@@ -575,11 +698,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/tb.png" alt=""></td>
           <td>Tampa Bay Buccaneers</td>
-          <td>4</td>
+          <td>3</td>
           <td>5</td>
-          <td>8</td>
-          <td>1</td>
-          <td>13</td>
+          <td>9</td>
+          <td>2</td>
+          <td>14</td>
           <td>
             <span class="better-link" data-better="Angie">Angie</span><span class="better-link" data-better="Conrad D">Conrad D</span><span class="better-link" data-better="Conrad J">Conrad J</span><span class="better-link" data-better="Patrick">Patrick</span><span class="better-link" data-better="Vicki">Vicki</span>
           </td>
@@ -588,11 +711,11 @@
         <tr>
           <td><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/ten.png" alt=""></td>
           <td>Tennessee Titans</td>
-          <td>-1</td>
-          <td>2</td>
+          <td>0</td>
+          <td>3</td>
           <td>11</td>
           <td>3</td>
-          <td>13</td>
+          <td>14</td>
           <td>
             
           </td>
@@ -603,9 +726,9 @@
           <td>Washington Commanders</td>
           <td>4</td>
           <td>6</td>
-          <td>6</td>
+          <td>7</td>
           <td>2</td>
-          <td>12</td>
+          <td>13</td>
           <td>
             <span class="better-link" data-better="Conrad J">Conrad J</span>
           </td>

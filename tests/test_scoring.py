@@ -10,15 +10,16 @@ from gridiron.scoring import (
     better_score,
     better_wins,
     build_better_rows,
+    build_playoff_rows,
     build_popularity_rows,
     build_team_rows,
 )
 
 TEAMS = {
-    "Buffalo Bills": Team("Buffalo Bills", 10, 3, 4, 1, "https://example.com/buf.png"),
-    "Miami Dolphins": Team("Miami Dolphins", 4, 9, 1, 4, "https://example.com/mia.png"),
+    "Buffalo Bills": Team("Buffalo Bills", 10, 3, 4, 1, "https://example.com/buf.png", clincher="z"),
+    "Miami Dolphins": Team("Miami Dolphins", 4, 9, 1, 4, "https://example.com/mia.png", clincher="e"),
     "Dallas Cowboys": Team("Dallas Cowboys", 7, 6, 3, 2, "https://example.com/dal.png"),
-    "Philadelphia Eagles": Team("Philadelphia Eagles", 11, 2, 5, 0, "https://example.com/phi.png"),
+    "Philadelphia Eagles": Team("Philadelphia Eagles", 11, 2, 5, 0, "https://example.com/phi.png", clincher="x"),
 }
 
 ALICE = Better("Alice", ["Buffalo Bills", "Dallas Cowboys"])
@@ -79,3 +80,21 @@ def test_build_popularity_rows_sorted_by_pick_count_descending():
     # remaining teams (1 pick each) come next, alphabetically
     assert [row.name for row in rows[1:]] == ["Dallas Cowboys", "Miami Dolphins", "Philadelphia Eagles"]
     assert all(row.pick_count == 1 for row in rows[1:])
+
+
+def test_build_playoff_rows_lists_only_clinched_picks_per_better():
+    carol = Better("Carol", ["Miami Dolphins", "Dallas Cowboys"])
+    rows = build_playoff_rows([ALICE, BOB, carol], TEAMS)
+    by_name = {row.name: row for row in rows}
+    assert [t.name for t in by_name["Alice"].teams] == ["Buffalo Bills"]
+    assert by_name["Alice"].teams[0].clincher == "z"
+    assert by_name["Alice"].teams[0].logo_url == "https://example.com/buf.png"
+    assert [t.name for t in by_name["Bob"].teams] == ["Philadelphia Eagles"]
+    assert by_name["Carol"].teams == []
+
+
+def test_build_playoff_rows_sorted_by_count_then_name():
+    dave = Better("Dave", ["Buffalo Bills", "Philadelphia Eagles"])
+    carol = Better("Carol", ["Miami Dolphins"])
+    rows = build_playoff_rows([carol, BOB, ALICE, dave], TEAMS)
+    assert [row.name for row in rows] == ["Dave", "Alice", "Bob", "Carol"]

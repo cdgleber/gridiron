@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment
 
-from gridiron.scoring import BetterRow, PopularityRow, TeamRow
+from gridiron.scoring import BetterRow, PlayoffRow, PopularityRow, TeamRow
 
 _TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
@@ -40,6 +40,14 @@ _TEMPLATE = """<!DOCTYPE html>
                  border: 1px solid #475569; border-radius: 999px; padding: 4px 10px;
                  font-size: 0.72rem; line-height: 1.5; margin: 2px 2px 2px 0; }
   .better-link:hover { background: #475569; border-color: #64748b; }
+  .playoff-team { display: inline-flex; align-items: center; gap: 6px; background: #0f172a;
+                  border: 1px solid #334155; border-radius: 999px; padding: 3px 10px 3px 4px;
+                  font-size: 0.8rem; margin: 2px 4px 2px 0; white-space: nowrap; }
+  .playoff-team img { width: 20px; height: 20px; }
+  .clinch { color: #4ade80; font-weight: 700; font-size: 0.7rem; }
+  .legend { color: #94a3b8; font-size: 0.8rem; margin: -6px 0 12px; }
+  .muted { color: #64748b; }
+  #playoffs td:nth-child(2) { text-align: center; }
   .active-filter { color: #0f172a; background: #f472b6; border-color: #f472b6; font-weight: 700; }
 
   @media (max-width: 600px) {
@@ -79,6 +87,33 @@ _TEMPLATE = """<!DOCTYPE html>
           <td>{{ row.losses }}</td>
           <td>{{ row.division_losses }}</td>
           <td>{{ row.games_played }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Playoff Teams</h2>
+    <div class="legend">Picked teams that have clinched a playoff spot &middot; <span class="clinch">*</span> bye &middot; <span class="clinch">z</span> division &middot; <span class="clinch">y</span>/<span class="clinch">x</span> playoff berth</div>
+    <div class="table-wrap">
+    <table id="playoffs">
+      <thead>
+        <tr>
+          <th scope="col" onclick="sortTable('playoffs', 0, false)">Better</th>
+          <th scope="col" onclick="sortTable('playoffs', 1)">Clinched</th>
+          <th scope="col">Teams</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in playoff_rows %}
+        <tr>
+          <td>{{ row.name }}</td>
+          <td>{{ row.teams | length }}</td>
+          <td>
+            {% for team in row.teams %}<span class="playoff-team"><img src="{{ team.logo_url }}" alt="">{{ team.name }} <span class="clinch">{{ team.clincher }}</span></span>{% else %}<span class="muted">&mdash;</span>{% endfor %}
+          </td>
         </tr>
         {% endfor %}
       </tbody>
@@ -209,6 +244,7 @@ _template = _env.from_string(_TEMPLATE)
 
 def render_page(
     better_rows: list[BetterRow],
+    playoff_rows: list[PlayoffRow],
     team_rows: list[TeamRow],
     popularity_rows: list[PopularityRow],
     season: int,
@@ -216,6 +252,7 @@ def render_page(
 ) -> str:
     return _template.render(
         better_rows=better_rows,
+        playoff_rows=playoff_rows,
         team_rows=team_rows,
         popularity_rows=popularity_rows,
         season=season,

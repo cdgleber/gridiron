@@ -70,6 +70,19 @@ class PopularityRow:
     pick_count: int
 
 
+@dataclass
+class PlayoffTeam:
+    name: str
+    logo_url: str
+    clincher: str
+
+
+@dataclass
+class PlayoffRow:
+    name: str
+    teams: list[PlayoffTeam]
+
+
 def build_better_rows(betters: list[Better], teams: dict[str, Team]) -> list[BetterRow]:
     rows = [
         BetterRow(
@@ -116,4 +129,21 @@ def build_popularity_rows(team_rows: list[TeamRow]) -> list[PopularityRow]:
         for row in team_rows
     ]
     rows.sort(key=lambda row: (-row.pick_count, row.name))
+    return rows
+
+
+def build_playoff_rows(betters: list[Better], teams: dict[str, Team]) -> list[PlayoffRow]:
+    rows = []
+    for better in betters:
+        picked = [_team_for_pick(better, pick, teams) for pick in better.picks]
+        clinched = sorted(
+            (team for team in picked if team.clinched_playoffs()), key=lambda team: team.name
+        )
+        rows.append(
+            PlayoffRow(
+                name=better.name,
+                teams=[PlayoffTeam(t.name, t.logo_url, t.clincher) for t in clinched],
+            )
+        )
+    rows.sort(key=lambda row: (-len(row.teams), row.name))
     return rows
