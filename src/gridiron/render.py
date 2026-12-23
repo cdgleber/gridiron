@@ -74,8 +74,9 @@ _TEMPLATE = """<!DOCTYPE html>
           <th scope="col" onclick="sortTable('betters', 1)">Score</th>
           <th scope="col" onclick="sortTable('betters', 2)">Wins</th>
           <th scope="col" onclick="sortTable('betters', 3)">Losses</th>
-          <th scope="col" onclick="sortTable('betters', 4)">Div Losses</th>
-          <th scope="col" onclick="sortTable('betters', 5)">Games Played</th>
+          <th scope="col" onclick="sortTable('betters', 4)">Ties</th>
+          <th scope="col" onclick="sortTable('betters', 5)">Div Losses</th>
+          <th scope="col" onclick="sortTable('betters', 6)">Games Played</th>
         </tr>
       </thead>
       <tbody>
@@ -85,6 +86,7 @@ _TEMPLATE = """<!DOCTYPE html>
           <td>{{ row.score }}</td>
           <td>{{ row.wins }}</td>
           <td>{{ row.losses }}</td>
+          <td>{{ row.ties }}</td>
           <td>{{ row.division_losses }}</td>
           <td>{{ row.games_played }}</td>
         </tr>
@@ -133,8 +135,9 @@ _TEMPLATE = """<!DOCTYPE html>
           <th scope="col" onclick="sortTable('teams', 2)">Score</th>
           <th scope="col" onclick="sortTable('teams', 3)">Wins</th>
           <th scope="col" onclick="sortTable('teams', 4)">Losses</th>
-          <th scope="col" onclick="sortTable('teams', 5)">Div Losses</th>
-          <th scope="col" onclick="sortTable('teams', 6)">Games Played</th>
+          <th scope="col" onclick="sortTable('teams', 5)">Ties</th>
+          <th scope="col" onclick="sortTable('teams', 6)">Div Losses</th>
+          <th scope="col" onclick="sortTable('teams', 7)">Games Played</th>
           <th scope="col">Betters</th>
         </tr>
       </thead>
@@ -146,6 +149,7 @@ _TEMPLATE = """<!DOCTYPE html>
           <td>{{ row.score }}</td>
           <td>{{ row.wins }}</td>
           <td>{{ row.losses }}</td>
+          <td>{{ row.ties }}</td>
           <td>{{ row.division_losses }}</td>
           <td>{{ row.games_played }}</td>
           <td>
@@ -208,7 +212,7 @@ function filterByBetter(name) {
   activeBetterFilter = activeBetterFilter === name ? null : name;
   const rows = document.getElementById("teams").tBodies[0].rows;
   for (const row of rows) {
-    row.style.display = !activeBetterFilter || row.cells[7].innerText.includes(activeBetterFilter) ? "" : "none";
+    row.style.display = !activeBetterFilter || row.cells[8].innerText.includes(activeBetterFilter) ? "" : "none";
   }
   document.querySelectorAll(".better-link").forEach(el => {
     el.classList.toggle("active-filter", el.textContent === activeBetterFilter);

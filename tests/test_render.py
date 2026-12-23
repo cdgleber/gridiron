@@ -1,11 +1,12 @@
+import re
 from datetime import datetime, timezone
 
 from gridiron.render import render_page
 from gridiron.scoring import BetterRow, PlayoffRow, PlayoffTeam, TeamRow, build_popularity_rows
 
 BETTER_ROWS = [
-    BetterRow(name="Alice", score=14, wins=17, losses=9, division_losses=3, games_played=26),
-    BetterRow(name="Bob", score=11, wins=15, losses=11, division_losses=4, games_played=26),
+    BetterRow(name="Alice", score=14, wins=17, losses=9, ties=0, division_losses=3, games_played=26),
+    BetterRow(name="Bob", score=11, wins=15, losses=11, ties=0, division_losses=4, games_played=26),
 ]
 
 TEAM_ROWS = [
@@ -15,6 +16,7 @@ TEAM_ROWS = [
         score=9,
         wins=10,
         losses=3,
+        ties=0,
         division_losses=1,
         games_played=13,
         pickers=["Alice"],
@@ -25,6 +27,7 @@ TEAM_ROWS = [
         score=0,
         wins=4,
         losses=9,
+        ties=0,
         division_losses=4,
         games_played=13,
         pickers=[],
@@ -62,7 +65,7 @@ def test_renders_season_and_updated_timestamp():
 
 
 def test_escapes_html_in_better_names():
-    rows = [BetterRow(name="<script>", score=0, wins=0, losses=0, division_losses=0, games_played=0)]
+    rows = [BetterRow(name="<script>", score=0, wins=0, losses=0, ties=0, division_losses=0, games_played=0)]
     html = render_page(rows, [], [], [], season=2026, generated_at=GENERATED_AT)
     # The better's name should be escaped in the table row
     assert "<td>&lt;script&gt;</td>" in html
@@ -89,3 +92,17 @@ def test_renders_playoff_card_between_leaderboard_and_teams():
     assert "Alice" in card and "Bob" in card
     assert "Buffalo Bills" in card
     assert 'src="https://example.com/buf.png"' in card
+
+
+def test_ties_column_and_better_filter_targets_betters_column():
+    html = render_page(BETTER_ROWS, PLAYOFF_ROWS, TEAM_ROWS, POPULARITY_ROWS, season=2026, generated_at=GENERATED_AT)
+    for table in ("betters", "teams"):
+        head = html[html.index(f'<table id="{table}">'):].split("</thead>")[0]
+        headers = re.findall(r"<th[^>]*>(.*?)</th>", head)
+        assert headers[headers.index("Losses") + 1] == "Ties"
+        # each sortable header must sort its own column
+        for index, attrs in enumerate(re.findall(r"<th ([^>]*)>", head)):
+            match = re.search(rf"sortTable\('{table}', (\d+)", attrs)
+            assert match is None or int(match[1]) == index
+    # headers is now the teams table; the filter reads its Betters cell by index
+    assert f"row.cells[{headers.index('Betters')}]" in html

@@ -20,9 +20,13 @@ class Team:
     division_losses: int
     logo_url: str
     clincher: str = ""  # ESPN code; empty until the team clinches or is eliminated.
+    ties: int = 0
 
     def score(self) -> int:
         return self.wins - self.division_losses
+
+    def games_played(self) -> int:
+        return self.wins + self.losses + self.ties
 
     def clinched_playoffs(self) -> bool:
         return self.clincher not in ("", ELIMINATED)
@@ -67,6 +71,7 @@ def parse_standings(json_text: str) -> dict[str, Team]:
                 division_losses=_stat_value(stats, "divisionLosses"),
                 logo_url=_logo_url(team_json),
                 clincher=_clincher(stats),
+                ties=_stat_value(stats, "ties"),
             )
     return teams
 

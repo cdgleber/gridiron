@@ -8,6 +8,7 @@ from gridiron.scoring import (
     better_games_played,
     better_losses,
     better_score,
+    better_ties,
     better_wins,
     build_better_rows,
     build_playoff_rows,
@@ -40,6 +41,17 @@ def test_better_division_losses_sums_picked_teams():
 
 def test_better_games_played_sums_wins_and_losses():
     assert better_games_played(ALICE, TEAMS) == 26  # 17 + 9
+
+
+def test_ties_count_as_games_played_but_not_score():
+    teams = {**TEAMS, "Dallas Cowboys": Team("Dallas Cowboys", 7, 5, 3, 2, "", ties=1)}
+    assert better_ties(ALICE, teams) == 1
+    assert better_games_played(ALICE, teams) == 26  # 17 + 8 + 1
+    assert better_score(ALICE, teams) == 14
+    better_row = build_better_rows([ALICE], teams)[0]
+    assert (better_row.ties, better_row.games_played) == (1, 26)
+    cowboys = next(row for row in build_team_rows([ALICE], teams) if row.name == "Dallas Cowboys")
+    assert (cowboys.ties, cowboys.games_played) == (1, 13)
 
 
 def test_better_score_is_wins_minus_division_losses():

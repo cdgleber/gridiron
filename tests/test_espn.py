@@ -25,6 +25,15 @@ def test_parses_wins_losses_and_division_record():
     assert bills.logo_url == "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
 
 
+def test_parses_ties_and_counts_them_as_games_played():
+    teams = parse_standings(FIXTURE.read_text())
+    assert teams["Buffalo Bills"].ties == 0
+    assert teams["Buffalo Bills"].games_played() == 13  # 10 + 3
+    cowboys = teams["Dallas Cowboys"]
+    assert cowboys.ties == 1
+    assert cowboys.games_played() == cowboys.wins + cowboys.losses + 1
+
+
 def test_team_score_is_wins_minus_division_losses():
     teams = parse_standings(FIXTURE.read_text())
     assert teams["Buffalo Bills"].score() == 9  # 10 - 1

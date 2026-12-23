@@ -27,6 +27,10 @@ def better_losses(better: Better, teams: dict[str, Team]) -> int:
     return sum(_team_for_pick(better, pick, teams).losses for pick in better.picks)
 
 
+def better_ties(better: Better, teams: dict[str, Team]) -> int:
+    return sum(_team_for_pick(better, pick, teams).ties for pick in better.picks)
+
+
 def better_division_losses(better: Better, teams: dict[str, Team]) -> int:
     return sum(
         _team_for_pick(better, pick, teams).division_losses for pick in better.picks
@@ -34,7 +38,7 @@ def better_division_losses(better: Better, teams: dict[str, Team]) -> int:
 
 
 def better_games_played(better: Better, teams: dict[str, Team]) -> int:
-    return better_wins(better, teams) + better_losses(better, teams)
+    return sum(_team_for_pick(better, pick, teams).games_played() for pick in better.picks)
 
 
 def better_score(better: Better, teams: dict[str, Team]) -> int:
@@ -47,6 +51,7 @@ class BetterRow:
     score: int
     wins: int
     losses: int
+    ties: int
     division_losses: int
     games_played: int
 
@@ -58,6 +63,7 @@ class TeamRow:
     score: int
     wins: int
     losses: int
+    ties: int
     division_losses: int
     games_played: int
     pickers: list[str]
@@ -90,6 +96,7 @@ def build_better_rows(betters: list[Better], teams: dict[str, Team]) -> list[Bet
             score=better_score(better, teams),
             wins=better_wins(better, teams),
             losses=better_losses(better, teams),
+            ties=better_ties(better, teams),
             division_losses=better_division_losses(better, teams),
             games_played=better_games_played(better, teams),
         )
@@ -113,8 +120,9 @@ def build_team_rows(betters: list[Better], teams: dict[str, Team]) -> list[TeamR
             score=team.score(),
             wins=team.wins,
             losses=team.losses,
+            ties=team.ties,
             division_losses=team.division_losses,
-            games_played=team.wins + team.losses,
+            games_played=team.games_played(),
             pickers=sorted(pickers_by_team[team.name]),
         )
         for team in teams.values()
